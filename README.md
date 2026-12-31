@@ -1,32 +1,80 @@
-# dropage-deploy
+<p align="right">
+  <a href="#english">English</a> · <a href="#中文">简体中文</a> · <a href="#日本語">日本語</a>
+</p>
 
-[Dropage](https://dropage.online) · **Install / 安装 / 導入:** [ClawHub](https://clawhub.ai/jiantoucn/skills/dropage-deploy) · [Tencent SkillHub](https://skillhub.cloud.tencent.com/skills/dropage-deploy) · [SKILL.md](https://dropage.online/dropage-deploy.md)
+<h1 align="center">dropage-deploy</h1>
 
-[English](#english) · [中文](#中文) · [日本語](#日本語)
+<p align="center"><strong>From your AI agent to the web.</strong></p>
+<p align="center">HTML · Static Websites · Shareable Links · QR Codes</p>
+<p align="center">
+  <a href="https://dropage.online"><strong>Website</strong></a> ·
+  <a href="https://dropage.online/status">Service Status</a> ·
+  <a href="https://dropage.online/status#changelog">Changelog</a>
+</p>
+
+## Installation / 安装 / インストール
+
+| ClawHub | Tencent SkillHub | Direct / 手动 / 手動 |
+| :---: | :---: | :---: |
+| [Install Skill](https://clawhub.ai/jiantoucn/skills/dropage-deploy) | [Install Skill](https://skillhub.cloud.tencent.com/skills/dropage-deploy) | [Get SKILL.md](https://dropage.online/dropage-deploy.md) |
+
+---
 
 ## English
 
-Ask your AI agent to publish an HTML file or static site. Get a temporary public link, its expiration time, and a QR code URL. Displaying the QR code doesn't consume a visit.
+Publish an HTML page or static website by simply asking your AI agent. This repository contains the skill, not the hosting service's source code.
 
-> Publish `site.zip` for 24 hours with a limit of 10 visits. Send me the link and QR code.
+- **Deploy:** single HTML files or static site archives.
+- **Control:** choose an expiration time and optional visit limit.
+- **Share:** receive the public URL, expiration time and QR code URL. Displaying the QR code does not consume a visit.
+
+**Try asking your agent:**
+
+> Publish `site.zip` for 24 hours, limit it to 10 visits, and send me the link and QR code.
 
 ## 中文
 
-让 AI 助手把 HTML 文件或静态网站发布成临时网页，获取公开链接、过期时间和二维码地址。展示二维码不会消耗访问次数。
+一句话让 AI 助手发布 HTML 页面或静态网站。本仓库仅提供 Skill，不包含托管服务的源代码。
 
-> 把 `site.zip` 发布 24 小时，最多允许访问 10 次。把链接和二维码发给我。
+- **部署：** 支持单个 HTML 文件及静态网站压缩包。
+- **控制：** 自定义有效期与访问次数上限。
+- **分享：** 获取公开链接、过期时间与二维码地址。展示二维码不消耗访问次数。
+
+**试着对 AI 助手说：**
+
+> 把 `site.zip` 发布 24 小时，最多允许访问 10 次，再把链接和二维码发给我。
 
 ## 日本語
 
-AI エージェントに HTML ファイルや静的サイトの公開を頼むと、公開 URL、有効期限、QR コードの URL が返ります。QR コードの表示だけではアクセス回数に含まれません。
+AI エージェントに頼むだけで HTML ページや静的サイトを公開できます。このリポジトリにはスキルのみが含まれ、ホスティングサービスのソースコードは含まれません。
+
+- **公開：** 単一の HTML ファイルや静的サイトのアーカイブに対応。
+- **設定：** 有効期間とアクセス回数の上限を指定可能。
+- **共有：** 公開 URL、有効期限、QR コードの URL を取得。QR コードの表示はアクセス回数に含まれません。
+
+**AI エージェントへの依頼例：**
 
 > `site.zip` を24時間、アクセス上限10回で公開して、URL と QR コードを送って。
 
-## Upload limits / 上传限制 / アップロード制限
+---
 
-- **Files / 文件 / ファイル:** `.html`, `.zip`, `.tar`, `.tar.gz`, `.tgz` · ≤ 30 MB
-- **Archives / 压缩包 / アーカイブ:** ≤ 50 files · lowercase `index.html` at root (one enclosing folder is OK)
-- **Expiry / 有效期 / 有効期間:** `1h` (default), `6h`, `24h`, `7d`, `14d`
-- **Visit limit / 访问次数 / アクセス回数:** `0` (unlimited/default), `1`, `10`
+## Specifications / 规格 / 仕様
 
-[Full skill & API / 完整 Skill 与接口 / スキル・API 仕様](./SKILL.md) · [Service status / 服务器状态 / 稼働状況](https://dropage.online/status) · [Changelog / 更新日志 / 更新履歴](https://dropage.online/status#changelog)
+| English | 中文 | 日本語 | Value / 参数 / 値 |
+| --- | --- | --- | --- |
+| File formats | 文件格式 | ファイル形式 | `.html` `.zip` `.tar` `.tar.gz` `.tgz` |
+| Upload size | 上传大小 | 容量上限 | 30 MB |
+| Archive files | 文件数 | ファイル数 | ≤ 50 |
+| Entry file | 入口文件 | エントリー | `index.html`¹ |
+| Expiry | 有效期 | 有効期間 | **1h** · 6h · 24h · 7d · 14d |
+| Visit limit | 访问上限 | アクセス上限 | **0** (∞) · 1 · 10 |
+| Storage retention | 文件保留期 | 保存期間 | 30 days |
+
+<sub>Bold = Default · 粗体为默认值 · 太字は初期値</sub>
+
+<sub>¹ At the archive root; one common enclosing folder is automatically unwrapped.<br>压缩包根目录需包含小写的 index.html，支持自动移除一层公共外层目录。<br>アーカイブのルートに小文字の index.html が必要です。共通の最上位フォルダは1階層まで自動で取り除かれます。</sub>
+
+<p align="center">
+  <a href="./SKILL.md"><strong>Full Skill · API</strong></a> ·
+  <a href="./SKILL.md#daily-quotas-and-user-reminders">Daily Quotas</a>
+</p>
